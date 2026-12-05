@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Phishing Detector",
+  "version": "2.0.0",
+  "description": "Flags phishing websites using a machine learning model that runs inside your browser. No server, no data sent anywhere.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Phishing check"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

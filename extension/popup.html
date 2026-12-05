@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Phishing check</title>
+  <style>
+    body { width: 310px; margin: 0; padding: 16px; background: #E8F5E9; color: #1B5E20; font-family: system-ui, sans-serif; }
+    .header { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; margin-bottom: 12px; }
+    .header-dot { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #1B5E20; box-sizing: border-box; }
+    .card { background: #FFF; border: 1.5px solid #A5D6A7; border-radius: 12px; padding: 14px; }
+    .status-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .status-icon { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFF; font-weight: 800; font-size: 16px; flex-shrink: 0; }
+    .verdict-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .domain-text { font-size: 12px; color: #4E6E50; margin: 2px 0 0 0; word-break: break-all; }
+    ul { margin: 10px 0 0 0; padding-left: 18px; font-size: 13px; line-height: 1.45; }
+    li { margin-bottom: 6px; }
+    .footer { margin-top: 12px; font-size: 11px; color: #2E7D32; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <div class="header"><span class="header-dot"></span><span>Phishing check</span></div>
+  <div class="card">
+    <div class="status-row">
+      <div class="status-icon" id="statusIcon" style="background:#66BB6A;">…</div>
+      <div><p class="verdict-title" id="verdictTitle">Checking link...</p><p class="domain-text" id="domainText"></p></div>
+    </div>
+    <ul id="reasonsList"></ul>
+  </div>
+  <div class="footer">Checked on your computer. Nothing is sent to the internet.</div>
+  <script src="popup.js"></script>
+</body>
+</html>
